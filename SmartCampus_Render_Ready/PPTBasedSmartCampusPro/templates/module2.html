@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block page_title %}Emergency Reporting · Module 2{% endblock %}
+{% block content %}
+<div class="panel">
+  <div class="sectionhead">
+    <div>
+      <span class="eyebrow">MODULE 2 · EMERGENCY REPORTING</span>
+      <h2>Campus emergency reports</h2>
+      <p>Submit and track campus incidents with location, priority and optional GPS coordinates.</p>
+    </div>
+    <a class="btn btn-primary" href="{{url_for('report')}}">＋ Create Emergency Report</a>
+  </div>
+  <div class="noticebox mb-3">
+    <b>Module 2 features</b>
+    <p>One-tap incident reporting, emergency type selection, campus location and description, priority level, timestamp, optional GPS coordinates, and demo IoT sensor readings.</p>
+  </div>
+  <div class="statgrid">
+    <div class="statcard"><div class="statlabel">Reports recorded</div><div class="statnum">{{report_count}}</div><span class="statnote">All submitted campus incidents</span></div>
+    <div class="statcard"><div class="statlabel">Unresolved incidents</div><div class="statnum">{{active_count}}</div><span class="statnote">Awaiting response or resolution</span></div>
+  </div>
+  <div class="sectionhead mt-2">
+    <div><h2>Reporting workspace</h2><p>Open the tools used to submit and monitor emergency information.</p></div>
+  </div>
+  <div class="lowergrid">
+    <div class="noticebox"><b>Emergency report form</b><p>Choose the incident type, enter the campus location and describe what happened. Set the priority and capture GPS coordinates when available.</p><a class="btn btn-primary mt-2" href="{{url_for('report')}}">Open Report Form</a></div>
+    <div class="noticebox"><b>IoT sensor monitor</b><p>View demo smoke, gas and temperature readings. Sensor values are simulated; no physical sensors are connected.</p><a class="btn btn-outline-primary mt-2" href="{{url_for('sensors')}}">Open Sensor Monitor</a></div>
+  </div>
+</div>
+{% endblock %}

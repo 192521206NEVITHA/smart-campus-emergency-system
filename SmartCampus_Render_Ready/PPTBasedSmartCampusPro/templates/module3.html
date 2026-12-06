@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block page_title %}Cloud Response · Module 3{% endblock %}
+{% block content %}
+<div class="panel">
+  <div class="sectionhead">
+    <div>
+      <span class="eyebrow">MODULE 3 · CLOUD RESPONSE</span>
+      <h2>Cloud response and communication</h2>
+      <p>Coordinate incident response, assign teams, update progress and review emergency records.</p>
+    </div>
+    <a class="btn btn-primary" href="{{url_for('reports')}}">＋ Manage Incidents</a>
+  </div>
+  <div class="noticebox mb-3">
+    <b>Module 3 features</b>
+    <p>Centralized incident queue, response-team assignment, status updates, response notes, incident tracking and dashboard-based location review.</p>
+  </div>
+  <div class="statgrid">
+    <div class="statcard"><div class="statlabel">Active / responding</div><div class="statnum">{{active_reports|length}}</div><span class="statnote">Incidents requiring attention</span></div>
+    <div class="statcard"><div class="statlabel">Resolved incidents</div><div class="statnum">{{resolved_count}}</div><span class="statnote">Incidents marked as resolved</span></div>
+  </div>
+  <div class="sectionhead mt-2">
+    <div><h2>Response workspace</h2><p>Access the tools for coordinating campus emergency response.</p></div>
+  </div>
+  <div class="lowergrid">
+    <div class="noticebox"><b>Incident response queue</b><p>Review active reports, assign Campus Security, Medical Team, Fire Response or Maintenance, and update each report as Active, Responding or Resolved.</p><a class="btn btn-primary mt-2" href="{{url_for('reports')}}">Open Incident Reports</a></div>
+    <div class="noticebox"><b>Alert center and communication</b><p>View unresolved incidents and response progress. SMS, email, push notifications and campus siren/display are represented as prototype features only.</p><a class="btn btn-outline-primary mt-2" href="{{url_for('alerts')}}">Open Alert Center</a></div>
+  </div>
+  {% if active_reports %}
+  <div class="sectionhead mt-4"><div><h2>Current active incidents</h2><p>Latest unresolved reports in the response queue.</p></div></div>
+  <div class="tablewrap">
+    <table class="table app-table">
+      <thead><tr><th>INCIDENT</th><th>LOCATION</th><th>PRIORITY</th><th>STATUS</th></tr></thead>
+      <tbody>
+      {% for r in active_reports[:5] %}
+        <tr><td><b>{{r.emergency_type}}</b><small class="cellsub">{{r.reporter}}</small></td><td>{{r.location}}</td><td><span class="tag {{r.priority|lower}}">{{r.priority}}</span></td><td><span class="tag {{r.status|lower}}">{{r.status}}</span></td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty">There are no active incidents at the moment.</div>
+  {% endif %}
+</div>
+{% endblock %}
